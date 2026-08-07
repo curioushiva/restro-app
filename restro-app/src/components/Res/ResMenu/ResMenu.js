@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { Link, useParams } from "react-router"
-import { RiStarFill, RiGitCommitLine, RiArrowDropDownLine } from "@remixicon/react"
+import { Link, useParams, useNavigate } from "react-router"
+import { RiStarFill, RiGitCommitLine, RiArrowDropDownLine, RiInformationLine } from "@remixicon/react"
 import { ResOffersImgUrl } from "../../../utils/ConstData"
 import ResMenuSu from "./Shimmer/ResMenuSu"
 import useResMenu from "../../../hooks/resmenuhook/useResMenu"
@@ -10,8 +10,9 @@ import ResMenuItem from "./ResMenuItem/ResMenuItem"
 import "./ResMenu.css"
 
 const ResMenu = () => {
-    const { resId } = useParams() 
-    const [Loader, ResMenu12, ResMenu3, ResMenu4] = useResMenu(resId);
+    const { resId } = useParams()
+    const navigate = useNavigate()
+    const [Loader, ResMenu12, ResMenu3, ResMenu4, SampleMenu, MenuError] = useResMenu(resId);
     const { name, avgRating, totalRatingsString, costForTwoMessage, cuisines, areaName, sla, availability } = ResMenu12 || {}
     const [openCategory, setOpenCategory] = useState(null);
     const handleCategoryClick = (idx) => {
@@ -34,7 +35,23 @@ const ResMenu = () => {
         dispatch(addItem(menuItems))
     }
 
-    return Loader ? <ResMenuSu /> : (
+    if (Loader) return <ResMenuSu />
+
+    if (MenuError) {
+        return (
+            <div className="ResMenu">
+                <div className="ResMenu-err">
+                    <h1>Menu unavailable</h1>
+                    <h2>We couldn't load this restaurant's menu right now. Please try again in a moment.</h2>
+                    <button className="err-btn" onClick={() => navigate(-1)}>
+                        Go Back
+                    </button>
+                </div>
+            </div>
+        )
+    }
+
+    return (
         <div className="ResMenu">
             <div className="ResMenu-1">
                 <h2>
@@ -44,6 +61,15 @@ const ResMenu = () => {
                 </h2>
                 <h1>{name}</h1>
             </div>
+            {SampleMenu?.isSampleData && (
+                <div className="ResMenu-sample">
+                    <RiInformationLine />
+                    <h2>
+                        Sample menu — live data for this restaurant isn't available, so we're showing a real
+                        menu from <span>{SampleMenu?.resName || "another restaurant"}</span> as a placeholder.
+                    </h2>
+                </div>
+            )}
             <div className="ResMenu-2">
                 <div className="ri2-title">
                     {

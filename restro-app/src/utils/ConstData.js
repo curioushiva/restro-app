@@ -19,8 +19,8 @@ export const userGithubApi = "https://api.github.com/users/curioushiva"
 // Github Users Repo Api
 export const userGithubRepoApi = "https://api.github.com/users/curioushiva/repos"
 
-// Swiggy Res - fetch url
-export const resFetch = "https://myrestroserver.onrender.com/api/restaurants?"
+// Swiggy Res - fetch url (from .env : SWIGGY_RESTAURANT_API)
+export const resFetch = process.env.SWIGGY_RESTAURANT_API
 
 // Swiggy Upper Card - Img Url
 export const Card1ImgUrl = "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_288,h_360/"
@@ -31,14 +31,14 @@ export const Card2ImgUrl = "https://media-assets.swiggy.com/swiggy/image/upload/
 // Swiggy Res - img url
 export const ResImgURL = "https://media-assets.swiggy.com/swiggy/image/upload/"
 
-// Swiggy Res place autocomplete - fetch url
-export const resAutoComplete = "https://myrestroserver.onrender.com/api/misc/place-autocomplete?input=";
+// Swiggy Res place autocomplete - fetch url (from .env : SWIGGY_LOC_API)
+export const resAutoComplete = process.env.SWIGGY_LOC_API;
 
-// Swiggy Res place geometry - fetch url
-export const resPlaceGeo = "https://myrestroserver.onrender.com/api/misc/address-recommend?place_id=";
+// Swiggy Res place geometry - fetch url (from .env : SWIGGY_GEO_API)
+export const resPlaceGeo = process.env.SWIGGY_GEO_API;
 
-// Swiggy Res Menu - fetch url
-export const ResMenuFtechurl = "https://myrestroserver.onrender.com/api/menu?";
+// Swiggy Res Menu - fetch url (from .env : SWIGGY_MENU_API)
+export const ResMenuFtechurl = process.env.SWIGGY_MENU_API;
 
 // Swiggy Res Menu - Offers img url
 export const ResOffersImgUrl = "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_96,h_96/"

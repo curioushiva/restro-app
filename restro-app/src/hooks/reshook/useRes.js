@@ -43,7 +43,7 @@ const useRes = () => {
     /* 2 */
     const fetchRes = async () => {
         if (ResNewLat && ResNewLng) {
-            const data = await fetch(`${resFetch}lat=${ResNewLat}&lng=${ResNewLng}`);
+            const data = await fetch(`${resFetch}?lat=${ResNewLat}&lng=${ResNewLng}`);
             const json = await data.json();
             dispatch(setCard1Data(json?.data?.cards?.[0]?.card?.card?.imageGridCards?.info));
             dispatch(setCard2Data(json?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants));

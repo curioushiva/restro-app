@@ -43,6 +43,97 @@
   }
 }
 
+/* Sample (stand-in) menu notice */
+.ResMenu-sample {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 30px 10px 0 10px;
+  padding: 15px 20px;
+  background-color: #171717;
+  border: 0.5px solid #8d8f91;
+  border-left: 3px solid #fc8488;
+  border-radius: 20px;
+}
+
+.ResMenu-sample svg {
+  flex-shrink: 0;
+  height: 1.6vmax;
+  width: 1.6vmax;
+  color: #fc8488;
+}
+
+.ResMenu-sample h2 {
+  font-size: 1vmax;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #d9dadb;
+}
+
+.ResMenu-sample h2 span {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+@media (max-width: 780px) {
+  .ResMenu-sample {
+    gap: 10px;
+    padding: 12px 15px;
+  }
+
+  .ResMenu-sample svg {
+    height: 2.2vmax;
+    width: 2.2vmax;
+  }
+
+  .ResMenu-sample h2 {
+    font-size: 1.4vmax;
+  }
+}
+
+/* Menu could not be loaded at all */
+.ResMenu-err {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 50vh;
+  text-align: center;
+}
+
+.ResMenu-err h1 {
+  font-size: 2vmax;
+  color: #cd565a;
+}
+
+.ResMenu-err h2 {
+  font-size: 1vmax;
+  font-weight: 300;
+  color: #d9dadb;
+}
+
+.ResMenu-err .err-btn {
+  padding: 1vw;
+  font-size: 1vw;
+  border: 0.5px solid white;
+  background-color: #cd565a;
+  color: white;
+  text-transform: uppercase;
+  border-radius: 40px;
+}
+
+@media (max-width: 650px) {
+  .ResMenu-err h2 {
+    font-size: 1.6vmax;
+  }
+
+  .ResMenu-err .err-btn {
+    padding: 2vw;
+    font-size: 2vw;
+  }
+}
+
 .ResMenu-2 {
   display: flex;
   flex-direction: column;

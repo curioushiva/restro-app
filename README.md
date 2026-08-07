@@ -1,125 +1,93 @@
 # 🍴 RESTRO
 
-This repository contains the code for **RESTRO**, a complete food delivery web application built with **React, Parcel, Redux Toolkit, and custom CSS**. Designed with modular architecture and modern development practices, it provides a smooth end-to-end experience — from location-based restaurant discovery to placing and tracking food orders.
+A food delivery web app built with React, Parcel and Redux Toolkit. Find restaurants near you, open a menu, fill a cart and place an order.
+
+Live at **[restro.curioushiva.in](https://restro.curioushiva.in/)** 🚀
 
 <hr style="height:3px; border:none; background-color:#3D444D;">
 
 ## ✨ Features
 
-- **IP-based Location Detection** — Fetches user’s approximate latitude and longitude via IPinfo API to show nearby restaurants on startup
-- **Place Search Integration** — Lets users search for specific locations, fetches precise lat/lng, and updates results dynamically
-- **Restaurant Discovery** — Displays restaurants by city/area with clean UI and responsive design
-- **Dynamic Menus** — Click any restaurant to explore categorized menus with support for multiple items and quantities
-- **Cart Management** — Add/remove items, view detailed order summary with delivery charges and totals
-- **User Accounts** — Sign up, log in, and manage profile details with persistent address setup (auto-fills secondary address from location)
-- **Checkout & Orders** — Place orders, view delivery time/status, and download detailed bills
-- **Order History** — Retains past orders, addresses, and account details (until page refresh)
-- **About Page** — Showcases developer info pulled directly from GitHub, including RESTRO’s repo data
-- **Shimmer UI** — Clean skeleton loaders for seamless data fetching and better UX
+- Picks up your location from your IP, so nearby restaurants load right away
+- Search any place to look somewhere else
+- Menus with categories, items and quantities
+- Sample menus when the real one isn't available, with a notice saying so
+- Cart with delivery charges and totals
+- Accounts, saved address, orders with status and a downloadable bill
+- Order history, kept until you refresh
+- About page built from GitHub data
+- Shimmer loaders while things load
 
 <hr style="height:3px; border:none; background-color:#3D444D;">
 
 ## ⚙️ Tech Stack
 
-- **Frontend:** React, Parcel, Redux Toolkit, Custom Hooks, Custom CSS
-- **State Management:** Redux Toolkit (RTK)
-- **API Handling:** Fetch API (with CORS proxy)
-- **UI/UX:** Shimmer UI, Responsive Design, Skeleton Loaders
-- **Utilities:** IPinfo API (for geolocation), GitHub API (for About page)
+React, Parcel, Redux Toolkit, custom hooks and plain CSS. Data comes from [Restro Server](https://github.com/curioushiva/restro-server), plus IPinfo for location and the GitHub API for the about page.
 
 <hr style="height:3px; border:none; background-color:#3D444D;">
 
-## 🧩 Prerequisites
+## 🛠️ Setup
 
-- [Node.js](https://nodejs.org/) (v16 or later recommended)
-- npm or yarn package manager
-- Git
+Needs Node 16 or later.
 
-## 🛠️ Installation & Setup
+```js
+git clone https://github.com/curioushiva/restro-app.git
+cd restro-app
+npm install
+```
 
-1. **Clone the repository**
+Then make your `.env` :
 
-   ```js
-   git clone https://github.com/curioushiva/Restro.git
-   cd Restro-App
-   ```
+```js
+cp .env.example .env
+```
 
-2. **Install dependencies**
+```env
+REACT_APP_IPINFO_APIKEY = your_ipinfo_token
 
-   ```js
-   npm install
-   ```
+SWIGGY_RESTAURANT_API = https://your-server.com/api/restaurants
+SWIGGY_MENU_API = https://your-server.com/api/menu
+SWIGGY_LOC_API = https://your-server.com/api/misc/place-autocomplete?input=
+SWIGGY_GEO_API = https://your-server.com/api/misc/address-recommend?place_id=
+```
 
-3. **Configure IPinfo API key**
+Point the four Swiggy vars at your own [Restro Server](https://github.com/curioushiva/restro-server). Keep the `?input=` and `?place_id=` endings, the other two don't need a `?`. The IPinfo token is optional.
 
-   **Preferred (with API key) :**
+Don't point these at swiggy.com directly. Only the restaurant list works there, menus are bot blocked and the two misc ones are POST only. The server sorts all that out.
 
-- Go to : `Restro > src > hooks > reshook > line 35`
-- Replace the fetch request with your own API key:
-  ```js
-  const data = await fetch(`${IpinfoFetch}${IpinfoAPIKey}`);
-  ```
-- This enables tracking of how many times location data is fetched, giving insights into app usage.
+Restart the dev server after editing `.env`, and delete `.parcel-cache` if an old value sticks around. On Vercel or Netlify, add the same vars in the host settings instead.
 
-  **Alternative (without API key) :**
-
-- If you don’t want to set an API key, simply remove `${IpinfoAPIKey}` from the same line:
-  ```js
-  const data = await fetch(`${IpinfoFetch}`);
-  ```
-- The app will still function, but you won’t be able to track usage statistics.
-
-4. **Start the development server**
-
-   ```js
-   npm run start
-   ```
-
-5. **Build for production**  
-
-   ```js
-   npm run build
-   ```
+```js
+npm run start     // dev
+npm run build     // production
+```
 
 <hr style="height:3px; border:none; background-color:#3D444D;">
 
-## 📦 Restro Server  
+## 🍽️ Sample menus
 
-To set up your own backend server for handling API requests, please check out the companion repository here : [Restro Server](https://github.com/curioushiva/Restro-Server)  
+Swiggy blocks the server from fetching menus live, so the server keeps around 110 real menus saved with it. Open a restaurant it doesn't have and it sends back a different restaurant's menu, so the page still shows food. When that happens you get a notice at the top :
 
-<hr style="height:3px; border:none; background-color:#3D444D;">
+> Sample menu — live data for this restaurant isn't available, so we're showing a real menu from **Burger King** as a placeholder.
 
-## 🌐 Working Website  
-
-You can access **[RESTRO](https://restro.curioushiva.in/)** live from here 🚀 
+The menu below works like normal. The restaurant name on the page will be the placeholder's name too, since that's whose menu you're seeing. If no menu can be served at all, the page says "Menu unavailable".
 
 <hr style="height:3px; border:none; background-color:#3D444D;">
 
-## 🤝 Contribution  
+## 🤝 Contribution
 
-Contributions are welcome!  
-
-1. Fork this repo  
-2. Create a new branch: `git checkout -b feature-name`  
-3. Commit your changes: `git commit -m "Add new feature"`  
-4. Push to the branch: `git push origin feature-name`  
-5. Open a Pull Request  
+Fork it, branch off, commit and open a PR. Contributions are welcome.
 
 <hr style="height:3px; border:none; background-color:#3D444D;">
 
-## 💡 Acknowledgments  
+## 💡 Acknowledgments
 
-I have learned React from **Namaste React** by **Mr. Akshay Saini**, and his teaching played a huge role in helping me build something like RESTRO. A special thank you to him for making learning fun and practical  
-
-<hr style="height:3px; border:none; background-color:#3D444D;">
-
-## 👨‍💻 About the Author  
-
-Developed with ❤️ by **[Curioushiva](https://www.instagram.com/curioushiva/)**  — Passionate in MERN development and real-world app building.  
+I learned React from **Namaste React** by **Mr. Akshay Saini**. His teaching played a huge role in me being able to build something like RESTRO, so a big thank you to him.
 
 <hr style="height:3px; border:none; background-color:#3D444D;">
 
-## 👾 Thank You  
+## 👨‍💻 Author
 
-Thanks for checking out RESTRO!  
-If you liked this project, please ⭐ the repo and share your feedback 🙌  
+Built with ❤️ by **[Curioushiva](https://www.instagram.com/curioushiva/)**
+
+If you liked it, a ⭐ on the repo would make my day 🙌
