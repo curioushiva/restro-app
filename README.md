@@ -2,7 +2,7 @@
 
 A food delivery web app built with React, Parcel and Redux Toolkit. Find restaurants near you, open a menu, fill a cart and place an order.
 
-Live at **[restro.curioushiva.in](https://restro.curioushiva.in/)** 🚀
+The app is live at **[Restro](https://restro.curioushiva.in/)**
 
 <hr style="height:3px; border:none; background-color:#3D444D;">
 
